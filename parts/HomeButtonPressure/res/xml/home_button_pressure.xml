@@ -6,13 +6,52 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <SeekBarPreference
-        android:key="pressure_level"
-        android:title="@string/pressure_title"
-        android:summary="@string/pressure_summary"
-        android:max="5"
-        app:min="1"
-        app:showSeekBarValue="true"
-        app:persistent="false" />
+    <com.android.settingslib.widget.IllustrationPreference
+        android:key="illustration"
+        android:selectable="false"
+        app:lottie_rawRes="@raw/lottie_home_button" />
+
+    <PreferenceCategory
+        android:key="pressure_category"
+        android:title="@string/pressure_category">
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="pressure_level"
+            android:title="@string/pressure_title"
+            android:summary="@string/pressure_summary"
+            android:max="5"
+            android:persistent="false"
+            app:min="1"
+            app:seekBarIncrement="1"
+            app:updatesContinuously="true"
+            app:textStart="@string/pressure_light"
+            app:textEnd="@string/pressure_firm" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="click_category"
+        android:title="@string/click_category">
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="click_strength"
+            android:title="@string/click_title"
+            android:summary="@string/click_summary"
+            android:max="5"
+            android:persistent="false"
+            app:min="0"
+            app:seekBarIncrement="1"
+            app:updatesContinuously="true"
+            app:textStart="@string/click_off"
+            app:textEnd="@string/click_strong" />
+
+        <org.lineageos.homebutton.ClickTestPreference
+            android:key="click_test"
+            android:title="@string/click_test"
+            android:gravity="center"
+            app:buttonPreferenceType="tonal"
+            app:buttonPreferenceSize="large" />
+
+    </PreferenceCategory>
 
 </PreferenceScreen>

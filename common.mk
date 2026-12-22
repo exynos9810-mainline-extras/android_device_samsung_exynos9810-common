@@ -212,7 +212,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.light-service.samsung
 
-# Home button pressure setting
+# Home button pressure and click
 PRODUCT_PACKAGES += \
     HomeButtonPressure
 
