@@ -224,8 +224,13 @@ PRODUCT_PACKAGES += \
     vendor.lineage.livedisplay-service.samsung-exynos
 
 # Media
+ifeq ($(TARGET_EXYNOS9810_DRM_GRAPHICS),true)
+PRODUCT_COPY_FILES += \
+    $(COMMON_PATH)/configs/media/media_codecs_no_mfc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml
+else
 PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/configs/media/media_codecs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml
+endif
 
 # Memtrack
 PRODUCT_PACKAGES += \
@@ -243,7 +248,11 @@ PRODUCT_COPY_FILES += \
 
 # OMX
 PRODUCT_PACKAGES += \
-    libstagefright_softomx_plugin.vendor \
+    libstagefright_softomx_plugin.vendor
+
+# The Exynos MFC OMX components need the vendor MFC V4L2 driver (not ported to 7.3)
+ifneq ($(TARGET_EXYNOS9810_DRM_GRAPHICS),true)
+PRODUCT_PACKAGES += \
     libstagefrighthw \
     libExynosOMX_Core \
     libExynosOMX_Resourcemanager \
@@ -260,6 +269,7 @@ PRODUCT_PACKAGES += \
     libOMX.Exynos.VP9.Decoder \
     libOMX.Exynos.VP9.Encoder \
     libOMX.Exynos.WMV.Decoder
+endif
 
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += $(COMMON_PATH)/overlay
