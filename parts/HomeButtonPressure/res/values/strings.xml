@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">Home button pressure</string>
+    <string name="settings_title">Hard press Home button</string>
+    <string name="settings_summary">Adjust how hard the Home button has to be pressed</string>
+    <string name="pressure_title">Pressure needed</string>
+    <string name="pressure_summary">From lighter (1) to stronger (5)</string>
+    <string name="pressure_unavailable">This device has no pressure sensing Home button</string>
+</resources>

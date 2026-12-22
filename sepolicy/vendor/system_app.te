@@ -1,0 +1,2 @@
+# Home button pressure setting
+allow system_app sysfs_home_button:file rw_file_perms;

@@ -55,3 +55,6 @@ genfscon sysfs /kernel/gpu/gpu_max_clock u:object_r:sysfs_gpu_writable:s0
 
 # Firmware
 genfscon sysfs /firmware/devicetree/base/model_info-system_rev u:object_r:sysfs_modelinfo:s0
+
+# Home button pressure level
+genfscon sysfs /devices/platform/104b0000.i2c/i2c-3/3-0048/home_button_pressure u:object_r:sysfs_home_button:s0

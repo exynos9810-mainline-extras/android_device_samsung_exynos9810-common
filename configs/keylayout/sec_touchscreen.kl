@@ -1,0 +1,3 @@
+# Pressure sensing home button under the display. VIRTUAL gives it the same
+# haptic feedback as an on-screen key.
+key 172   HOME   VIRTUAL WAKE
