@@ -176,8 +176,12 @@ PRODUCT_PACKAGES += \
     exynos9810_mobicore_rc \
     exynos9810_samsung_rc \
     exynos9810_ueventd_rc \
-    exynos9810_usb_rc \
     exynos9810_wifi_rc
+
+# The module picks its source file from the exynos9810Vars:drm_graphics
+# soong config (see Android.bp), so the same path is installed only once.
+PRODUCT_PACKAGES += exynos9810_usb_rc
+$(call soong_config_set_bool,exynos9810Vars,drm_graphics,$(if $(filter true,$(TARGET_EXYNOS9810_DRM_GRAPHICS)),true,false))
 
 PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/configs/init/fstab.samsungexynos9810:$(TARGET_COPY_OUT_RAMDISK)/fstab.samsungexynos9810 \

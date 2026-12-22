@@ -42,8 +42,12 @@ prebuilt_etc {
 
 prebuilt_etc {
     name: "exynos9810_usb_rc",
-    src: "configs/init/init.samsungexynos9810.usb.rc",
-    filename_from_src: true,
+    // The DRM/KMS (mainline kernel) graphics stack needs its own variant.
+    src: select(soong_config_variable("exynos9810Vars", "drm_graphics"), {
+        true: "configs/init/init.samsungexynos9810.usb-mainline.rc",
+        default: "configs/init/init.samsungexynos9810.usb.rc",
+    }),
+    filename: "init.samsungexynos9810.usb.rc",
     sub_dir: "init",
     vendor: true,
 }

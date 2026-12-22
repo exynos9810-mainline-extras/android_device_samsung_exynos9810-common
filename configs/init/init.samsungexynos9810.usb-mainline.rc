@@ -1,0 +1,46 @@
+on init
+    mount configfs none /sys/kernel/config
+    mkdir /sys/kernel/config/usb_gadget/g1
+    mkdir /sys/kernel/config/usb_gadget/g1/strings/0x409
+    mkdir /sys/kernel/config/usb_gadget/g1/configs/b.1
+    mkdir /sys/kernel/config/usb_gadget/g1/configs/b.1/strings/0x409
+    mkdir /sys/kernel/config/usb_gadget/g1/functions/ffs.adb 0770 shell shell
+    mkdir /dev/usb-ffs 0770 shell shell
+    mkdir /dev/usb-ffs/adb 0770 shell shell
+    mount functionfs adb /dev/usb-ffs/adb uid=2000,gid=2000
+    write /sys/kernel/config/usb_gadget/g1/idVendor 0x04e8
+    write /sys/kernel/config/usb_gadget/g1/idProduct 0x685d
+    write /sys/kernel/config/usb_gadget/g1/strings/0x409/serialnumber ${ro.serialno}
+    write /sys/kernel/config/usb_gadget/g1/strings/0x409/manufacturer Samsung
+    write /sys/kernel/config/usb_gadget/g1/strings/0x409/product Android
+    write /sys/kernel/config/usb_gadget/g1/configs/b.1/strings/0x409/configuration adb
+    setprop sys.usb.configfs 2
+
+on property:sys.usb.config=none
+    write /sys/kernel/config/usb_gadget/g1/UDC none
+    rm /sys/kernel/config/usb_gadget/g1/configs/b.1/f1
+    stop adbd
+    setprop sys.usb.ffs.ready 0
+    setprop sys.usb.state none
+
+on property:sys.usb.config=adb
+    start adbd
+
+on property:sys.usb.config=mtp,adb
+    start adbd
+
+on property:sys.usb.config=mtp && property:ro.debuggable=1
+    setprop sys.usb.config adb
+
+on property:sys.usb.config=none && property:ro.debuggable=1
+    setprop sys.usb.config adb
+
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=adb
+    symlink /sys/kernel/config/usb_gadget/g1/functions/ffs.adb /sys/kernel/config/usb_gadget/g1/configs/b.1/f1
+    write /sys/kernel/config/usb_gadget/g1/UDC ${sys.usb.controller}
+    setprop sys.usb.state ${sys.usb.config}
+
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=mtp,adb
+    symlink /sys/kernel/config/usb_gadget/g1/functions/ffs.adb /sys/kernel/config/usb_gadget/g1/configs/b.1/f1
+    write /sys/kernel/config/usb_gadget/g1/UDC ${sys.usb.controller}
+    setprop sys.usb.state ${sys.usb.config}
