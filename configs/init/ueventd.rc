@@ -145,6 +145,9 @@
 
 #temporary
 /data/modem.bin           0400   radio      system
+# Secure camera carve-out (iris sensor buffers)
+/dev/dma_heap/secure_camera-secure 0444 system system
+
 
 # DM tools
 /dev/umts_dm0             0660   radio      radio

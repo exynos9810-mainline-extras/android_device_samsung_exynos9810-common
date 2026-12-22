@@ -122,6 +122,10 @@ vendor/lib64/hw/keystore.mdfpp.so;DISABLE_CHECKELF
 vendor/lib64/libkeymaster2_mdfpp.so;DISABLE_CHECKELF
 vendor/lib64/libskeymaster3device.so;DISABLE_CHECKELF
 
+# Iris - from the stock system partition
+system/lib64/libIrisLibrary_preview.so:vendor/lib64/libIrisLibrary_preview.so
+system/lib64/libIrisTlc.so:vendor/lib64/libIrisTlc.so
+
 # Mobicore
 vendor/app/mcRegistry/07010000000000000000000000000000.tlbin
 vendor/app/mcRegistry/08130000000000000000000000000000.tlbin

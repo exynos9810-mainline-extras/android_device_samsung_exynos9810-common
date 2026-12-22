@@ -59,3 +59,7 @@
 
 # Wakeup devices
 /sys/devices/platform/(.*)/wakeup[0-9]*(/.*)? u:object_r:sysfs_wakeup:s0
+
+# Iris
+/(vendor|system/vendor)/bin/hw/vendor\.lineage\.biometrics\.iris-service\.exynos9810 u:object_r:hal_lineage_iris_default_exec:s0
+/data/vendor/biometrics/iris(/.*)? u:object_r:biometrics_vendor_data_file:s0

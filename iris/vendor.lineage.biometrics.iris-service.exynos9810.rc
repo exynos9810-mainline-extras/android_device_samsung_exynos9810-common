@@ -1,0 +1,11 @@
+on boot
+    chown system system /sys/devices/system/sec_os_ctrl/migrate_os
+    chown system system /sys/devices/system/sec_os_ctrl/current_core
+
+on post-fs-data
+    mkdir /data/vendor/biometrics/iris 0700 system system
+
+service vendor.iris-default /vendor/bin/hw/vendor.lineage.biometrics.iris-service.exynos9810
+    class hal
+    user system
+    group system camera audio input drmrpc

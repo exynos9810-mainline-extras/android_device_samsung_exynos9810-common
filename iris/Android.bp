@@ -1,0 +1,38 @@
+/*
+ * SPDX-FileCopyrightText: 2026 The LineageOS Project
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+cc_binary {
+    name: "vendor.lineage.biometrics.iris-service.exynos9810",
+    vendor: true,
+    relative_install_path: "hw",
+    init_rc: ["vendor.lineage.biometrics.iris-service.exynos9810.rc"],
+    vintf_fragments: ["vendor.lineage.biometrics.iris-service.exynos9810.xml"],
+    srcs: [
+        "Iris.cpp",
+        "IrisCamera.cpp",
+        "IrisTrustlet.cpp",
+        "service.cpp",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+    header_libs: ["libhardware_headers"],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "libcamera_metadata",
+        "libcutils",
+        "libhardware",
+        "liblog",
+        "libsync",
+        "vendor.lineage.biometrics.iris-V1-ndk",
+    ],
+    // Samsung's trustlet client, loaded at run time.
+    required: [
+        "libIrisLibrary_preview",
+        "libIrisTlc",
+    ],
+}
