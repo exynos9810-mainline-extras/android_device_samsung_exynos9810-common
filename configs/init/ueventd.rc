@@ -143,8 +143,6 @@
 # Secure MEM driver
 /dev/s5p-smem             0660   system     system
 
-#temporary
-/data/modem.bin           0400   radio      system
 # Secure camera carve-out (iris sensor buffers)
 /dev/dma_heap/secure_camera-secure 0444 system system
 
@@ -163,7 +161,7 @@
 /dev/umts_csd             0660   system     loop_radio
 /dev/smd4                 0660   system     radio
 /dev/ramdump_memshare     0660   system     radio
-/dev/umts_ciq*            0660   system     bridge_rw
+/dev/umts_ciq*            0660   system     radio
 
 # dev ril bridge
 /dev/drb	          0660   system     radio
