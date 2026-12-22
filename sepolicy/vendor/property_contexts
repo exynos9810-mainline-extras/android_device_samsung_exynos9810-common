@@ -18,3 +18,6 @@ sys.mobicoredaemon.enable u:object_r:tee_prop:s0
 
 # Wi-Fi
 vendor.wlan. u:object_r:vendor_wlan_prop:s0
+
+# RIL
+persist.ril.interfaceconf. u:object_r:vendor_ril_cfg_prop:s0
