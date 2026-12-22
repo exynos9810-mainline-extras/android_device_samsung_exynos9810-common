@@ -44,6 +44,7 @@ genfscon sysfs /devices/platform/panel_drv@001/lcd/panel/mdnie/lux u:object_r:sy
 genfscon sysfs /devices/platform/panel_drv@001/lcd/panel/mdnie/mode u:object_r:sysfs_lcd_writable:s0
 genfscon sysfs /devices/platform/panel_drv@001/lcd/panel/mdnie/sensorRGB u:object_r:sysfs_lcd_writable:s0
 genfscon sysfs /devices/platform/14360000.i2c/i2c-4/4-0069/power_supply/max77705-charger/charge_behaviour u:object_r:sysfs_battery_writable:s0
+genfscon sysfs /devices/virtual/sec/gps/GPS_PWR_EN/value u:object_r:sysfs_gps_writable:s0
 genfscon sysfs /devices/system/chip-id/revision u:object_r:sysfs_chipid:s0
 genfscon sysfs /devices/system/sec_os_ctrl u:object_r:sysfs_sec_os_ctrl:s0
 genfscon sysfs /devices/virtual/sec/led/led_blink u:object_r:sysfs_led_writable:s0
