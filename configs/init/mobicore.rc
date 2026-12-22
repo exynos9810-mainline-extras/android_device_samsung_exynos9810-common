@@ -24,3 +24,8 @@ service mobicore /vendor/bin/mcDriverDaemon -r /vendor/app/mcRegistry/FFFFFFFF00
     user system
     group system
     disabled
+
+on shutdown
+    # mcDriverDaemon aborts in its own SIGTERM handler. Stopping it here sends
+    # SIGKILL instead, so that init does not have to.
+    stop mobicore
