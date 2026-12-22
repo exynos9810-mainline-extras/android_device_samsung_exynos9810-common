@@ -52,6 +52,11 @@ constexpr int kNoMatchFrames = 20;
 /* The results of an enroll frame that ask for something other than another frame. */
 constexpr int kResultFrameAdded = 25;
 
+// The trustlet does not tell how far an enrollment is before it is complete. It mostly takes 13 to
+// 18 good frames, so the progress is counted in these, and waits below 100 % for the trustlet.
+constexpr int kExpectedFrames = 18;
+constexpr int kMaxEstimatedPercent = 95;
+
 /* Maps the trustlet's results (Samsung's iris library) to IrisManager.IRIS_ACQUIRED_*. */
 int acquiredInfo(int code) {
     switch (code) {
@@ -279,6 +284,7 @@ int Iris::captureTemplate(CameraParams params, int userId, const std::string& di
     auto lastGuidanceTime = std::chrono::steady_clock::time_point();
     int lastGuidance = 0;
     int failedCaptures = 0;
+    int framesAdded = 0;
     std::vector<uint8_t> templateData, bestTemplate;
 
     while (!mCancel) {
@@ -323,11 +329,17 @@ int Iris::captureTemplate(CameraParams params, int userId, const std::string& di
             LOG(ERROR) << "enroll frame: " << frame.result;
             return kErrorUnableToProcess;
         }
+        if (frame.result == kResultFrameAdded) framesAdded++;
+        const int estimate =
+                std::min(framesAdded * 100 / kExpectedFrames, kMaxEstimatedPercent);
         if (frame.result > 0) {
             if (frame.result != lastGuidance || now - lastGuidanceTime > kGuidanceRepeat) {
                 callback->onAcquired(acquiredInfo(frame.result), frame.result);
                 lastGuidance = frame.result;
                 lastGuidanceTime = now;
+            }
+            if (frame.result == kResultFrameAdded) {
+                callback->onEnrollProgress(kIrisId, 100 - estimate);
             }
             continue;
         }
@@ -336,7 +348,7 @@ int Iris::captureTemplate(CameraParams params, int userId, const std::string& di
                   << frame.status << ", template " << frame.templateLen << " bytes";
         if (frame.templateLen > 0) bestTemplate = templateData;
         if (frame.progress < 100) {
-            callback->onEnrollProgress(kIrisId, 100 - std::max(frame.progress, 0));
+            callback->onEnrollProgress(kIrisId, 100 - std::max(frame.progress, estimate));
             continue;
         }
 
