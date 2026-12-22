@@ -1,7 +1,7 @@
 {
     "Sensors": [
         {
-            "Name": "BIG",
+            "Name": "big-thermal",
             "Type": "CPU",
             "HotThreshold": [
                 "NAN",
@@ -16,7 +16,7 @@
             "Multiplier": 0.001
         },
         {
-            "Name": "LITTLE",
+            "Name": "little-thermal",
             "Type": "CPU",
             "HotThreshold": [
                 "NAN",
@@ -31,7 +31,7 @@
             "Multiplier": 0.001
         },
         {
-            "Name": "G3D",
+            "Name": "g3d-thermal",
             "Type": "GPU",
             "HotThreshold": [
                 "NAN",
@@ -46,7 +46,7 @@
             "Multiplier": 0.001
         },
         {
-            "Name": "ISP",
+            "Name": "isp-thermal",
             "Type": "CPU",
             "HotThreshold": [
                 "NAN",
@@ -61,29 +61,19 @@
             "Multiplier": 0.001
         },
         {
-            "Name": "ac",
-            "Type": "USB_PORT",
+            "Name": "skin-thermal",
+            "Type": "SKIN",
             "HotThreshold": [
                 "NAN",
                 "NAN",
                 "NAN",
+                60.0,
                 "NAN",
                 "NAN",
-                "60.0",
-                "NAN"
-            ],
-            "HotHysteresis": [
-                0.0,
-                0.0,
-                0.0,
-                0.0,
-                0.0,
-                5.0,
-                0.0
+                85.0
             ],
             "VrThreshold": "NAN",
-            "Multiplier": 0.001,
-            "Monitor": true
+            "Multiplier": 0.001
         },
         {
             "Name": "battery",
@@ -103,20 +93,16 @@
     ],
     "CoolingDevices": [
         {
-            "Name": "thermal-cpufreq-0",
+            "Name": "cpufreq-cpu0",
             "Type": "CPU"
         },
         {
-            "Name": "thermal-cpufreq-1",
+            "Name": "cpufreq-cpu4",
             "Type": "CPU"
         },
         {
-            "Name": "thermal-gpufreq-0",
+            "Name": "devfreq-17500000.gpu",
             "Type": "GPU"
-        },
-        {
-            "Name": "thermal-isp-0",
-            "Type": "COMPONENT"
         }
     ]
 }
