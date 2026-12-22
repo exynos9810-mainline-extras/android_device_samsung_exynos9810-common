@@ -78,3 +78,7 @@ ro.vendor.winupdate=1
 # SoC
 ro.soc.manufacturer=Samsung
 ro.soc.model=Exynos 9810
+
+# Thermal: the pixel thermal HAL aborts when the battery/gpufreq zones are missing
+# (kernel 7.3 bring-up has no ACPM TMU / charger yet). Remove once those are ported.
+vendor.disable.thermalhal.control=true
