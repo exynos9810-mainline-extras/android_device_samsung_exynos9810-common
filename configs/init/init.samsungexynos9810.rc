@@ -446,6 +446,8 @@ on boot
     chown system system /sys/class/thermal/cooling_device0/cur_state
     chown system system /sys/class/thermal/cooling_device1/cur_state
     chown system system /sys/class/thermal/cooling_device2/cur_state
+    chown system system /sys/class/power_supply/max77705-charger/charge_behaviour
+
     write /proc/sys/vm/swappiness 100
 
     setprop ro.radio.noril no
