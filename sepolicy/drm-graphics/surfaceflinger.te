@@ -1,0 +1,2 @@
+# ANGLE/SwiftShader JIT-compiles shaders: needs executable anonymous memory
+allow surfaceflinger self:process execmem;

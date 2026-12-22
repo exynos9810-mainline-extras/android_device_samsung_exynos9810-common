@@ -3,6 +3,10 @@
 
 COMMON_PATH := device/samsung/exynos9810-common
 
+# Use DRM/KMS on the 7.3 kernel.
+# Must live here: product makefiles are evaluated before BoardConfig*.mk.
+TARGET_EXYNOS9810_DRM_GRAPHICS := true
+
 # Get non-open-source specific aspects
 $(call inherit-product, vendor/samsung/exynos9810-common/exynos9810-common-vendor.mk)
 
@@ -83,6 +87,38 @@ PRODUCT_PACKAGES += \
     charger_res_images_vendor
 
 # Display
+ifeq ($(TARGET_EXYNOS9810_DRM_GRAPHICS),true)
+# Keep allocations linear for DRM scanout through drm_hwcomposer.
+PRODUCT_PACKAGES += \
+    android.hardware.composer.hwc3-service.drm \
+    android.hardware.graphics.allocator-service.minigbm \
+    mapper.minigbm \
+    mapper.minigbm.xml \
+    libEGL_angle \
+    libGLESv1_CM_angle \
+    libGLESv2_angle \
+    vulkan.pastel
+
+include $(COMMON_PATH)/mesa/config.mk
+ifeq ($(EXYNOS9810_MESA_READY),true)
+PRODUCT_PACKAGES += $(EXYNOS9810_MESA_LIBRARIES)
+PRODUCT_VENDOR_PROPERTIES += ro.hardware.egl=mesa
+else
+PRODUCT_VENDOR_PROPERTIES += ro.hardware.egl=angle
+endif
+
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.hardware.gralloc=minigbm \
+    ro.hardware.vulkan=pastel \
+    debug.hwui.renderer=skiagl
+ifneq ($(TARGET_EXYNOS9810_NATIVE_PRESENT_FENCES),true)
+PRODUCT_VENDOR_PROPERTIES += ro.vendor.hwc.drm.present_fence_not_reliable=true
+endif
+else
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.hardware.egl=mali \
+    ro.hardware.vulkan=mali
+
 PRODUCT_PACKAGES += \
     android.hardware.graphics.allocator@2.0-impl:64 \
     android.hardware.graphics.allocator@2.0-service \
@@ -93,6 +129,7 @@ PRODUCT_PACKAGES += \
     gralloc.universal9810
 
 $(call soong_config_set_bool,libui,legacy_gralloc,true)
+endif
 
 # DRM
 PRODUCT_PACKAGES += \

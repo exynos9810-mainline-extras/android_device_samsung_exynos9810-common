@@ -1,0 +1,1 @@
+genfscon sysfs /devices/platform/17500000.gpu u:object_r:sysfs_gpu:s0

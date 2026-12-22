@@ -135,3 +135,8 @@ WIFI_DRIVER_FW_PATH_PARAM := "/sys/module/dhd/parameters/firmware_path"
 WIFI_HIDL_FEATURE_DUAL_INTERFACE := true
 WPA_SUPPLICANT_VERSION := VER_0_8_X
 WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
+
+# TARGET_EXYNOS9810_DRM_GRAPHICS is set in common.mk (product config is read before BoardConfig)
+ifeq ($(TARGET_EXYNOS9810_DRM_GRAPHICS),true)
+BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/drm-graphics
+endif
