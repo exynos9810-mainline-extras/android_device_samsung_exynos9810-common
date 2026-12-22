@@ -1,4 +1,4 @@
 # Copyright (C) 2026 The LineageOS Project
 
-# BPF
-ro.bpf.kver_override=5.15.178
+# BPF: no kver override; the 7.3 kernel reports its real version (the old
+# 5.15.178 override made netd expect 5.15 getsockopt semantics and abort).

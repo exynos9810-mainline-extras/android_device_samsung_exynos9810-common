@@ -70,9 +70,12 @@ HWUI_COMPILE_FOR_PERF := true
 
 # Kernel
 BOARD_KERNEL_IMAGE_NAME := Image.samsung
-TARGET_KERNEL_SOURCE := kernel/samsung/exynos9810
+# Built-in only (no GKI, no modules) android18-7.3-lts based kernel; the
+# downstream 4.9 tree (kernel/samsung/exynos9810) is no longer used.
+TARGET_KERNEL_SOURCE := kernel/samsung/exynos9810-7.3
 BOARD_CUSTOM_MKBOOTIMG := $(TARGET_KERNEL_SOURCE)/scripts/samsung_bootimg.py
 TARGET_KERNEL_ADDITIONAL_FLAGS += SAMSUNG_BOOT_PAGESIZE=$(BOARD_KERNEL_PAGESIZE)
+TARGET_KERNEL_ADDITIONAL_FLAGS += LLVM=1
 
 # Manifest
 # HIDL
