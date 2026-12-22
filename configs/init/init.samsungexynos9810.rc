@@ -814,6 +814,7 @@ on fs
 
 # Permissions for backlight
     chown system system /sys/class/backlight/panel/brightness
+    chown system system /sys/class/backlight/panel/bl_power
     chown system system /sys/class/backlight/panel/weakness_ccb
 
 # Permissions for LCD HMT
