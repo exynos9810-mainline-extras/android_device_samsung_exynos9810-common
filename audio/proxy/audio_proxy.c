@@ -97,6 +97,15 @@ static struct audio_proxy *instance = NULL;
 static pthread_mutex_t jack_lock = PTHREAD_MUTEX_INITIALIZER;
 static void revoke_jack_locked(void);
 
+/*
+ * A failed pcm_open() returns a placeholder without operations, on which
+ * pcm_stop() crashes. The error paths tear down such handles too.
+ */
+static int proxy_pcm_stop(struct pcm *pcm)
+{
+    return pcm_is_ready(pcm) ? pcm_stop(pcm) : -ENODEV;
+}
+
 /* Reserve before opening PCM, including streams opened before their route. */
 static void reserve_codec(struct audio_proxy_stream *stream)
 {
@@ -447,7 +456,7 @@ static void disable_out_loopback(void *proxy)
 
         /* Disables Output Loopback Path */
         if (aproxy->out_loopback) {
-            pcm_stop(aproxy->out_loopback);
+            proxy_pcm_stop(aproxy->out_loopback);
             pcm_close(aproxy->out_loopback);
             aproxy->out_loopback = NULL;
 
@@ -512,7 +521,7 @@ static void disable_erap_in(void *proxy)
 
         /* Disables ERAP In Path */
         if (aproxy->erap_in) {
-            pcm_stop(aproxy->erap_in);
+            proxy_pcm_stop(aproxy->erap_in);
             pcm_close(aproxy->erap_in);
             aproxy->erap_in = NULL;
 
@@ -577,7 +586,7 @@ static void disable_spkamp_reference(void *proxy)
 
         /* Disables Speaker AMP Reference Path */
         if (aproxy->spkamp_reference) {
-            pcm_stop(aproxy->spkamp_reference);
+            proxy_pcm_stop(aproxy->spkamp_reference);
             pcm_close(aproxy->spkamp_reference);
             aproxy->spkamp_reference = NULL;
 
@@ -642,7 +651,7 @@ static void disable_spkamp_playback(void *proxy)
 
         /* Disables Speaker AMP Playback Path */
         if (aproxy->spkamp_playback) {
-            pcm_stop(aproxy->spkamp_playback);
+            proxy_pcm_stop(aproxy->spkamp_playback);
             pcm_close(aproxy->spkamp_playback);
             aproxy->spkamp_playback = NULL;
 
@@ -707,7 +716,7 @@ static void disable_btsco_playback(void *proxy)
 
         /* Disables BT-SCO Playback Path */
         if (aproxy->btsco_playback) {
-            pcm_stop(aproxy->btsco_playback);
+            proxy_pcm_stop(aproxy->btsco_playback);
             pcm_close(aproxy->btsco_playback);
             aproxy->btsco_playback = NULL;
 
@@ -864,7 +873,7 @@ static void voice_rx_stop(struct audio_proxy *aproxy)
         snprintf(pcm_path, sizeof(pcm_path), "/dev/snd/pcmC%uD%u%c",
                  VRX_PLAYBACK_CARD, VRX_PLAYBACK_DEVICE, 'p');
 
-        pcm_stop(aproxy->call_rx);
+        proxy_pcm_stop(aproxy->call_rx);
         pcm_close(aproxy->call_rx);
         aproxy->call_rx = NULL;
 
@@ -920,7 +929,7 @@ static void voice_tx_stop(struct audio_proxy *aproxy)
         snprintf(pcm_path, sizeof(pcm_path), "/dev/snd/pcmC%uD%u%c",
                  VTX_CAPTURE_CARD, VTX_CAPTURE_DEVICE, 'c');
 
-        pcm_stop(aproxy->call_tx);
+        proxy_pcm_stop(aproxy->call_tx);
         pcm_close(aproxy->call_tx);
         aproxy->call_tx = NULL;
         ALOGI("proxy-%s: Voice Call TX PCM Device(%s) is stopped & closed!", __func__, pcm_path);
@@ -976,7 +985,7 @@ static void fmradio_playback_stop(struct audio_proxy *aproxy)
         snprintf(pcm_path, sizeof(pcm_path), "/dev/snd/pcmC%uD%u%c",
                  FMRADIO_PLAYBACK_CARD, FMRADIO_PLAYBACK_DEVICE, 'p');
 
-        pcm_stop(aproxy->fm_playback);
+        proxy_pcm_stop(aproxy->fm_playback);
         pcm_close(aproxy->fm_playback);
         aproxy->fm_playback = NULL;
 
@@ -1033,7 +1042,7 @@ static void fmradio_capture_stop(struct audio_proxy *aproxy)
         snprintf(pcm_path, sizeof(pcm_path), "/dev/snd/pcmC%uD%u%c",
                  FMRADIO_CAPTURE_CARD, FMRADIO_CAPTURE_DEVICE, 'c');
 
-        pcm_stop(aproxy->fm_capture);
+        proxy_pcm_stop(aproxy->fm_capture);
         pcm_close(aproxy->fm_capture);
         aproxy->fm_capture = NULL;
 
@@ -2643,7 +2652,7 @@ int proxy_stop_playback_stream(void *proxy_stream)
         }
     } else if (apstream->stream_type == ASTREAM_PLAYBACK_MMAP) {
         if (apstream->pcm) {
-            ret = pcm_stop(apstream->pcm);
+            ret = proxy_pcm_stop(apstream->pcm);
             if (ret == 0)
                 ALOGI("%s-%s: stop MMAP Device", stream_table[apstream->stream_type], __func__);
             else
@@ -3376,7 +3385,7 @@ int proxy_stop_capture_stream(void *proxy_stream)
 #endif
 
     if (apstream->pcm) {
-        ret = pcm_stop(apstream->pcm);
+        ret = proxy_pcm_stop(apstream->pcm);
         if (ret == 0)
             ALOGI("%s-%s: stopped PCM Device", stream_table[apstream->stream_type], __func__);
         else
