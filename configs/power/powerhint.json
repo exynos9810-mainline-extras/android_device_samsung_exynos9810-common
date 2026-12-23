@@ -43,10 +43,10 @@
         },
         {
             "Name": "DoubleTapToWakeEnable",
-            "Paths": ["/sys/class/sec/tsp/cmd"],
+            "Paths": ["/sys/bus/i2c/drivers/sec_ts/4-0048/double_tap_to_wake"],
             "Values": [
-                "aod_enable,0",
-                "aod_enable,1"
+                "0",
+                "1"
             ],
             "DefaultIndex": 0,
             "ResetOnInit": false
@@ -99,7 +99,7 @@
             "PowerHint": "DOUBLE_TAP_TO_WAKE",
             "Node": "DoubleTapToWakeEnable",
             "Duration": 0,
-            "Value": "aod_enable,1"
+            "Value": "1"
         }
     ]
 }

@@ -446,6 +446,10 @@ on boot
     chown system system /sys/bus/i2c/drivers/sec_ts/4-0048/home_button_pressure
     chmod 0664 /sys/bus/i2c/drivers/sec_ts/4-0048/home_button_pressure
 
+    # Double tap to wake, set by the power HAL
+    chown system system /sys/bus/i2c/drivers/sec_ts/4-0048/double_tap_to_wake
+    chmod 0664 /sys/bus/i2c/drivers/sec_ts/4-0048/double_tap_to_wake
+
     # Thermal HAL resets and reports the cooling devices
     chown system system /sys/class/thermal/cooling_device0/cur_state
     chown system system /sys/class/thermal/cooling_device1/cur_state

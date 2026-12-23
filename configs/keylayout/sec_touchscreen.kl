@@ -1,3 +1,6 @@
 # Pressure sensing home button under the display. It is not marked VIRTUAL, as
 # the key handler in HomeButtonPressure gives it a click of its own.
 key 172   HOME   WAKE
+
+# double tap to wake, detected by the controller while the screen is off
+key 143   WAKEUP   WAKE
