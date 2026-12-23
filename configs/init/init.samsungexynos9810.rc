@@ -443,8 +443,8 @@ on post-fs-data
   
 on boot
     # Home button pressure level, set from Settings
-    chown system system /sys/bus/i2c/drivers/sec_ts/3-0048/home_button_pressure
-    chmod 0664 /sys/bus/i2c/drivers/sec_ts/3-0048/home_button_pressure
+    chown system system /sys/bus/i2c/drivers/sec_ts/4-0048/home_button_pressure
+    chmod 0664 /sys/bus/i2c/drivers/sec_ts/4-0048/home_button_pressure
 
     # Thermal HAL resets and reports the cooling devices
     chown system system /sys/class/thermal/cooling_device0/cur_state
