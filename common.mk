@@ -232,7 +232,28 @@ PRODUCT_PACKAGES += \
 # Media
 ifeq ($(TARGET_EXYNOS9810_DRM_GRAPHICS),true)
 PRODUCT_COPY_FILES += \
-    $(COMMON_PATH)/configs/media/media_codecs_no_mfc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml
+    $(COMMON_PATH)/configs/media/media_codecs_no_mfc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml \
+    $(COMMON_PATH)/configs/media/media_codecs_c2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_c2.xml \
+    $(COMMON_PATH)/configs/seccomp/android.hardware.media.c2-extended-seccomp_policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/android.hardware.media.c2-extended-seccomp_policy
+
+# The MFC video codec, driven by the mainline s5p-mfc driver
+PRODUCT_SOONG_NAMESPACES += external/v4l2_codec2
+PRODUCT_PACKAGES += \
+    android.hardware.media.c2-service-v4l2 \
+    libc2plugin_store
+# The V4L2 codec service only speaks the AIDL Codec2 interface
+PRODUCT_VENDOR_PROPERTIES += \
+    media.c2.hal.selection=aidl
+
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.vendor.v4l2_codec2.decoder.supported.h264=true \
+    ro.vendor.v4l2_codec2.decoder.supported.hevc=true \
+    ro.vendor.v4l2_codec2.decoder.supported.vp8=true \
+    ro.vendor.v4l2_codec2.decoder.supported.vp9=true \
+    ro.vendor.v4l2_codec2.encoder.supported.h264=true \
+    ro.vendor.v4l2_codec2.encoder.supported.vp8=true \
+    ro.vendor.v4l2_codec2.decode_concurrent_instances=8 \
+    ro.vendor.v4l2_codec2.encode_concurrent_instances=8
 else
 PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/configs/media/media_codecs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml

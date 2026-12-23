@@ -63,3 +63,4 @@
 # Iris
 /(vendor|system/vendor)/bin/hw/vendor\.lineage\.biometrics\.iris-service\.exynos9810 u:object_r:hal_lineage_iris_default_exec:s0
 /data/vendor/biometrics/iris(/.*)? u:object_r:biometrics_vendor_data_file:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.media\.c2-service-v4l2 u:object_r:mediacodec_exec:s0

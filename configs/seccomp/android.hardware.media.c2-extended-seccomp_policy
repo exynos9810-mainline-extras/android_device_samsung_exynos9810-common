@@ -1,0 +1,5 @@
+# V4L2DevicePoller of the V4L2 codec service is woken up through an eventfd
+eventfd2: 1
+getppid: 1
+uname: 1
+sysinfo: 1
