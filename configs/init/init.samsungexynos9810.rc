@@ -9,6 +9,10 @@ on init
     #Google FRP solution
     symlink /dev/block/platform/11120000.ufs/by-name/PERSISTENT /dev/block/persistent
 
+    # The camera libraries ask for the heaps of the downstream kernel
+    symlink /dev/dma_heap/system /dev/dma_heap/camera
+    symlink /dev/dma_heap/system-uncached /dev/dma_heap/camera-uncached
+
 # Sensors
 # Fingerprint_sensor
     chmod 0660 /dev/esfp0
