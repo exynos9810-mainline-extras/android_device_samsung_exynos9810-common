@@ -50,6 +50,8 @@ $(call soong_config_set_bool,samsungCameraVars,usage_64bit,true)
 $(call soong_config_set_bool,samsungCameraVars,needs_sec_reserved_field,true)
 # the camera HAL reads buffer handles as Samsung gralloc's private_handle_t
 $(call soong_config_set,minigbm,samsung_handle,true)
+# minigbm puts both planes of an NV21 image into one buffer
+$(call soong_config_set_bool,samsungCameraVars,private_as_yuv,true)
 
 # Display
 BOARD_MINIMUM_DISPLAY_BRIGHTNESS := 1
