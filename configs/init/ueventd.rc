@@ -231,3 +231,10 @@
 /dev/bbd_sio              0660   system     system
 /dev/bbd_patch            0660   system     system
 /dev/ttyBCM*              0660   system     system
+
+# Notification LED of the mainline kernel, the delays appear with the timer trigger
+/sys/class/leds/rgb:indicator  brightness       0660   system     system
+/sys/class/leds/rgb:indicator  multi_intensity  0660   system     system
+/sys/class/leds/rgb:indicator  trigger          0660   system     system
+/sys/class/leds/rgb:indicator  delay_on         0660   system     system
+/sys/class/leds/rgb:indicator  delay_off        0660   system     system
