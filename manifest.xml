@@ -205,4 +205,12 @@
         </interface>
         <fqname>@1.0::ISehWidevineKeyProvisioning/default</fqname>
     </hal>
+    <hal format="aidl">
+        <name>vendor.lineage.touch</name>
+        <fqname>IGloveMode/default</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>vendor.lineage.livedisplay</name>
+        <fqname>IDisplayModes/default</fqname>
+    </hal>
 </manifest>
