@@ -28,4 +28,8 @@
 
     <!-- Threshold in micro watts above which a charger is rated as "fast"; 10.8W  -->
     <integer name="config_chargingFastThreshold">10800000</integer>
+
+    <!-- The GPU cannot keep up with blur (see ro.surface_flinger.supports_background_blur), so
+         keep the shade slightly see-through instead of solid. -->
+    <integer name="config_noBlurShadeAlphaPercent">85</integer>
 </resources>
