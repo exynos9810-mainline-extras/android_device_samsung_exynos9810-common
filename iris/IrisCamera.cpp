@@ -7,6 +7,7 @@
 
 #include "IrisCamera.h"
 
+#include <android-base/file.h>
 #include <android-base/logging.h>
 #include <android-base/unique_fd.h>
 #include <cutils/native_handle.h>
@@ -29,6 +30,8 @@ namespace {
 /* The hidden camera of the iris sensor. */
 constexpr int kCameraId = 90;
 constexpr char kCameraIdString[] = "90";
+// From the camera driver.
+constexpr char kBlockedPath[] = "/sys/devices/platform/162f0000.fimc_is/iris_blocked";
 /* V4L2_PIX_FMT_Y8I, what the HAL calls the 8 bit luminance format of this sensor. */
 constexpr int kFormatY8 = 0x20203859;
 constexpr char kSecureHeap[] = "/dev/dma_heap/secure_camera-secure";
@@ -239,7 +242,16 @@ bool IrisCamera::allocateBuffers(uint64_t usage, int format) {
     return true;
 }
 
+bool IrisCamera::blocked() {
+    std::string value;
+    return ::android::base::ReadFileToString(kBlockedPath, &value) && value[0] == '1';
+}
+
 bool IrisCamera::open(CameraParams* params) {
+    if (blocked()) {
+        LOG(INFO) << "a camera is in use";
+        return false;
+    }
     if (!load()) return false;
 
     hw_device_t* device = nullptr;

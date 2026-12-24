@@ -41,6 +41,12 @@ class IrisCamera : private camera3_callback_ops_t {
     IrisCamera();
     ~IrisCamera();
 
+    /*
+     * True while a picture camera is on or about to open. The iris shares hardware with
+     * those, so it must not be opened, and a running scan has to end.
+     */
+    static bool blocked();
+
     /* Loads the camera HAL once. */
     bool load();
     /* Opens the sensor and reads its default settings into {@code params}. */

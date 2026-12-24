@@ -290,6 +290,7 @@ int Iris::captureTemplate(CameraParams params, int userId, const std::string& di
     while (!mCancel) {
         const auto now = std::chrono::steady_clock::now();
         if (now > deadline) return kErrorTimeout;
+        if (IrisCamera::blocked()) return kErrorHwUnavailable;
 
         const int fd = mCamera.capture(params);
         if (fd < 0) {
@@ -418,6 +419,7 @@ int Iris::matchIris(CameraParams params, const std::string& dir, hw_auth_token_t
     while (!mCancel) {
         const auto now = std::chrono::steady_clock::now();
         if (now > deadline) return kErrorTimeout;
+        if (IrisCamera::blocked()) return kErrorHwUnavailable;
 
         const int fd = mCamera.capture(params);
         if (fd < 0) {
