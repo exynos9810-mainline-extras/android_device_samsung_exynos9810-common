@@ -2,6 +2,8 @@
 /dev/ion                  0666   system     system
 /dev/ump                  0666   system     graphics
 /dev/exynos-mem           0660   system     graphics
+# The webcam gadget node's number depends on probe order; later lines override this.
+/dev/video*               0660   system     camera
 /dev/video0               0660   system     camera
 /dev/video1               0660   system     camera
 /dev/video2               0660   system     camera

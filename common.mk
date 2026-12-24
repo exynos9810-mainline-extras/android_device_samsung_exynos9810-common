@@ -429,6 +429,14 @@ PRODUCT_SOONG_NAMESPACES += bootable/deprecated-ota
 PRODUCT_PACKAGES += \
     android.hardware.usb-service.samsung
 
+# The mainline kernel has configfs gadgets only, which the gadget HAL drives.
+ifeq ($(TARGET_EXYNOS9810_DRM_GRAPHICS),true)
+$(call soong_config_set,samsungUsbGadgetVars,gadget_name,10c00000.dwc3)
+PRODUCT_PACKAGES += \
+    android.hardware.usb.gadget-service.samsung \
+    NcmTetheringOverlay
+endif
+
 # Vibrator
 PRODUCT_PACKAGES += \
     android.hardware.vibrator-service.samsung
