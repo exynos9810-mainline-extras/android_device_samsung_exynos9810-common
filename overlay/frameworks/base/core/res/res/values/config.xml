@@ -161,16 +161,29 @@
          than the size of the config_autoBrightnessLevels array.
          This must be overridden in platform specific overlays -->
     <integer-array name="config_autoBrightnessLcdBacklightValues">
-        <item>18</item>
-        <item>30</item>
-        <item>59</item>
-        <item>74</item>
-        <item>92</item>
-        <item>118</item>
-        <item>155</item>
-        <item>222</item>
+        <item>5</item>
+        <item>28</item>
+        <item>50</item>
+        <item>82</item>
+        <item>114</item>
+        <item>159</item>
+        <item>204</item>
+        <item>242</item>
         <item>255</item>
     </integer-array>
+
+    <!-- The same auto-brightness points in nits. -->
+    <array name="config_autoBrightnessDisplayValuesNits">
+        <item>10</item>
+        <item>45</item>
+        <item>80</item>
+        <item>130</item>
+        <item>180</item>
+        <item>250</item>
+        <item>320</item>
+        <item>380</item>
+        <item>400</item>
+    </array>
 
     <!-- Minimum screen brightness setting allowed by the power manager.
          The user is forbidden from setting the brightness below this level. -->
@@ -184,10 +197,10 @@
 
     <!-- Default screen brightness setting.
          Must be in the range specified by minimum and maximum. -->
-    <integer name="config_screenBrightnessSettingDefault">134</integer>
+    <integer name="config_screenBrightnessSettingDefault">95</integer>
 
     <!-- Default screen brightness on the float brightness scale. -->
-    <item name="config_screenBrightnessSettingDefaultFloat" type="dimen">0.52362204</item>
+    <item name="config_screenBrightnessSettingDefaultFloat" type="dimen">0.372</item>
 
     <!-- Screen brightness used to dim the screen when the user activity
          timeout expires.  May be less than the minimum allowed brightness setting
@@ -195,12 +208,12 @@
     <integer name="config_screenBrightnessDim">10</integer>
 
     <!-- Dim brightness on the float brightness scale. -->
-    <item name="config_screenBrightnessDimFloat" type="dimen">0.05</item>
+    <item name="config_screenBrightnessDimFloat" type="dimen">0.02</item>
 
     <!-- Screen brightness used to dim the screen while dozing in a very low power state.
          May be less than the minimum allowed brightness setting
          that can be set by the user. -->
-    <integer name="config_screenBrightnessDoze">20</integer>
+    <integer name="config_screenBrightnessDoze">5</integer>
 
     <!-- If we allow automatic adjustment of screen brightness while dozing, how many times we want
          to reduce it to preserve the battery. Value of 100% means no scaling. -->
