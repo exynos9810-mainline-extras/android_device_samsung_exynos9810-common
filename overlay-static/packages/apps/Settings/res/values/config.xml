@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Icons from before adaptive icons stay as they are, without a white plate -->
+    <bool name="config_wrapNonAdaptiveIcons">false</bool>
+</resources>

@@ -301,7 +301,10 @@ endif
 
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += $(COMMON_PATH)/overlay
+DEVICE_PACKAGE_OVERLAYS += $(COMMON_PATH)/overlay-static
 PRODUCT_ENFORCE_RRO_TARGETS += *
+# For apps that do not let other packages replace what is in here
+PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += $(COMMON_PATH)/overlay-static
 
 # Partitions
 $(call inherit-product, $(SRC_TARGET_DIR)/product/non_ab_device.mk)
@@ -444,6 +447,23 @@ PRODUCT_PACKAGES += \
 
 # Stock Samsung Camera
 $(call inherit-product, device/samsung/exynos9810-common/camera/stock-camera.mk)
+
+# UI of older Android versions
+PRODUCT_PACKAGES += \
+    ClassicIconAperture \
+    ClassicIconCalculator \
+    ClassicIconContacts \
+    ClassicIconDeskClock \
+    ClassicIconDialer \
+    ClassicIconEtar \
+    ClassicIconGlimpse \
+    ClassicIconJelly \
+    ClassicIconMessaging \
+    ClassicIconRecorder \
+    ClassicIconSettings \
+    ClassicIconStk \
+    ClassicIconTwelve \
+    ClassicSystemUI
 
 # Wi-Fi
 PRODUCT_PACKAGES += \

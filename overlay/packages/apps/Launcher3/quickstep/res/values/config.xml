@@ -9,4 +9,9 @@
 <resources>
     <integer name="max_depth_blur_radius">11</integer>
     <dimen name="max_depth_blur_radius_enhanced">15dp</dimen>
+    <!-- Icons from before adaptive icons stay as they are, without a white plate -->
+    <bool name="config_wrapNonAdaptiveIcons">false</bool>
+
+    <!-- No shadows at the top and the bottom of the home screen -->
+    <bool name="config_drawSysUiScrim">false</bool>
 </resources>

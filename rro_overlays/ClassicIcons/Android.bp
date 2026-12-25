@@ -1,0 +1,101 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+// The launcher icons of the Lollipop days, from AOSP and the same apps in CyanogenMod 12.1 and 13.
+//
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+runtime_resource_overlay {
+    name: "ClassicIconAperture",
+    manifest: "Aperture/AndroidManifest.xml",
+    resource_dirs: ["Aperture/res"],
+    product_specific: true,
+}
+
+runtime_resource_overlay {
+    name: "ClassicIconCalculator",
+    manifest: "Calculator/AndroidManifest.xml",
+    resource_dirs: ["Calculator/res"],
+    product_specific: true,
+}
+
+runtime_resource_overlay {
+    name: "ClassicIconContacts",
+    manifest: "Contacts/AndroidManifest.xml",
+    resource_dirs: ["Contacts/res"],
+    product_specific: true,
+}
+
+runtime_resource_overlay {
+    name: "ClassicIconDeskClock",
+    manifest: "DeskClock/AndroidManifest.xml",
+    resource_dirs: ["DeskClock/res"],
+    product_specific: true,
+}
+
+runtime_resource_overlay {
+    name: "ClassicIconDialer",
+    manifest: "Dialer/AndroidManifest.xml",
+    resource_dirs: ["Dialer/res"],
+    product_specific: true,
+}
+
+runtime_resource_overlay {
+    name: "ClassicIconEtar",
+    manifest: "Etar/AndroidManifest.xml",
+    resource_dirs: ["Etar/res"],
+    product_specific: true,
+}
+
+runtime_resource_overlay {
+    name: "ClassicIconGlimpse",
+    manifest: "Glimpse/AndroidManifest.xml",
+    resource_dirs: ["Glimpse/res"],
+    product_specific: true,
+}
+
+runtime_resource_overlay {
+    name: "ClassicIconJelly",
+    manifest: "Jelly/AndroidManifest.xml",
+    resource_dirs: ["Jelly/res"],
+    product_specific: true,
+}
+
+runtime_resource_overlay {
+    name: "ClassicIconMessaging",
+    manifest: "Messaging/AndroidManifest.xml",
+    resource_dirs: ["Messaging/res"],
+    product_specific: true,
+}
+
+runtime_resource_overlay {
+    name: "ClassicIconRecorder",
+    manifest: "Recorder/AndroidManifest.xml",
+    resource_dirs: ["Recorder/res"],
+    product_specific: true,
+}
+
+runtime_resource_overlay {
+    name: "ClassicIconSettings",
+    manifest: "Settings/AndroidManifest.xml",
+    resource_dirs: ["Settings/res"],
+    product_specific: true,
+}
+
+runtime_resource_overlay {
+    name: "ClassicIconStk",
+    manifest: "Stk/AndroidManifest.xml",
+    resource_dirs: ["Stk/res"],
+    product_specific: true,
+}
+
+runtime_resource_overlay {
+    name: "ClassicIconTwelve",
+    manifest: "Twelve/AndroidManifest.xml",
+    resource_dirs: ["Twelve/res"],
+    product_specific: true,
+}
