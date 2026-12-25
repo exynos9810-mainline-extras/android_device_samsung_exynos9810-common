@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- The list of AOSP with Wi-Fi in front of the mobile signal, which is then next to the battery -->
+    <string-array name="config_statusBarIcons" translatable="false">
+        <item>no_calling</item>
+        <item>call_strength</item>
+        <item>alarm_clock</item>
+        <item>rotate</item>
+        <item>headset</item>
+        <item>data_saver</item>
+        <item>ime</item>
+        <item>sync_failing</item>
+        <item>sync_active</item>
+        <item>nfc</item>
+        <item>tty</item>
+        <item>speakerphone</item>
+        <item>cdma_eri</item>
+        <item>data_connection</item>
+        <item>phone_evdo_signal</item>
+        <item>phone_signal</item>
+        <item>secure</item>
+        <item>managed_profile</item>
+        <item>connected_display</item>
+        <item>vpn</item>
+        <item>bluetooth</item>
+        <item>camera</item>
+        <item>microphone</item>
+        <item>location</item>
+        <item>mute</item>
+        <item>volume</item>
+        <item>zen</item>
+        <item>screen_record</item>
+        <item>cast</item>
+        <item>ethernet</item>
+        <item>satellite</item>
+        <item>hotspot</item>
+        <item>wifi</item>
+        <item>stacked_mobile</item>
+        <item>mobile</item>
+        <item>airplane</item>
+        <item>battery</item>
+        <item>sensors_off</item>
+    </string-array>
+</resources>

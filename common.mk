@@ -463,6 +463,7 @@ PRODUCT_PACKAGES += \
     ClassicIconSettings \
     ClassicIconStk \
     ClassicIconTwelve \
+    ClassicStatusBarOverlay \
     ClassicSystemUI \
     FontRobotoOverlay
 
