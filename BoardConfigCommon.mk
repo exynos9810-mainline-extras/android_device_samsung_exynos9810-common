@@ -113,7 +113,8 @@ TARGET_VENDOR_PROP += $(COMMON_PATH)/vendor.prop
 # Recovery
 BOARD_HAS_DOWNLOAD_MODE := true
 BOARD_USES_FULL_RECOVERY_IMAGE := true
-TARGET_RECOVERY_PIXEL_FORMAT := ABGR_8888
+# minui turns this into the DRM format XBGR8888, which the DECON driver can scan out.
+TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 TARGET_RECOVERY_FSTAB := $(COMMON_PATH)/configs/init/fstab.samsungexynos9810
 
 # RIL
