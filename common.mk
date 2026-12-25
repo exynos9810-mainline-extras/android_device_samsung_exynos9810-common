@@ -463,7 +463,8 @@ PRODUCT_PACKAGES += \
     ClassicIconSettings \
     ClassicIconStk \
     ClassicIconTwelve \
-    ClassicSystemUI
+    ClassicSystemUI \
+    FontRobotoOverlay
 
 # Wi-Fi
 PRODUCT_PACKAGES += \
