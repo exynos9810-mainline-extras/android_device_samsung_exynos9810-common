@@ -2,7 +2,7 @@
 
 cc_library_shared {
     name: "libaudiopolicymanagercustom",
-    defaults: ["latest_android_media_audio_common_types_cpp_shared"],
+    defaults: ["system_android_media_audio_common_types_cpp_shared"],
     compile_multilib: "first",
     srcs: ["JackPolicy.cpp"],
     header_libs: [
@@ -15,7 +15,7 @@ cc_library_shared {
         "audiopolicy-aidl-cpp",
         "framework-permission-aidl-cpp",
         "libaudioclient_aidl_conversion",
-        "libaudiofoundation",
+        "libaudiofoundation_system",
         "libaudiopolicy",
         "libaudiopolicycomponents",
         "libaudiopolicymanagerdefault",
