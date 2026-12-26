@@ -84,4 +84,5 @@ ro.soc.model=Exynos 9810
 vendor.disable.thermalhal.control=true
 
 # Use as webcam
+ro.usb.userspace.aoa.enabled=true
 ro.usb.uvc.enabled=true
