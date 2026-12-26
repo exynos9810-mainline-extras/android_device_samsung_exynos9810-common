@@ -1,0 +1,2 @@
+# Checks a property of the vendor that this phone does not have
+dontaudit cameraserver vendor_default_prop:file { getattr open read };
