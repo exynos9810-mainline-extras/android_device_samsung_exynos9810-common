@@ -1,2 +1,4 @@
 # thermal HAL resets and reports the cooling devices
 allow hal_thermal_default sysfs_thermal:file w_file_perms;
+
+binder_call(servicemanager, hal_thermal_default)

@@ -11,3 +11,6 @@ allow hal_drm_widevine mediacodec:fd use;
 allow hal_drm_widevine efs_file:dir search;
 
 allow hal_drm_widevine sec_efs_file:file r_file_perms;
+
+# The place of the keys before Android 8
+dontaudit hal_drm_widevine media_data_file:dir search;
