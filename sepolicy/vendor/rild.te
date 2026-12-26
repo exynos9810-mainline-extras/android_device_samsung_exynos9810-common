@@ -3,7 +3,7 @@
 allow rild log_vendor_data_file:dir create;
 allow rild log_vendor_data_file:file { create setattr };
 
-dontaudit rild default_prop:file read;
-dontaudit rild system_prop:file read;
+dontaudit rild default_prop:file r_file_perms;
+dontaudit rild system_prop:file r_file_perms;
 
 set_prop(rild, vendor_ril_cfg_prop)

@@ -43,7 +43,10 @@ genfscon sysfs /devices/platform/panel_drv@001/lcd/panel/mdnie/accessibility u:o
 genfscon sysfs /devices/platform/panel_drv@001/lcd/panel/mdnie/lux u:object_r:sysfs_lcd_writable:s0
 genfscon sysfs /devices/platform/panel_drv@001/lcd/panel/mdnie/mode u:object_r:sysfs_lcd_writable:s0
 genfscon sysfs /devices/platform/panel_drv@001/lcd/panel/mdnie/sensorRGB u:object_r:sysfs_lcd_writable:s0
-genfscon sysfs /devices/platform/14360000.i2c/i2c-4/4-0069/power_supply/max77705-charger/charge_behaviour u:object_r:sysfs_battery_writable:s0
+genfscon sysfs /devices/platform/14360000.i2c/i2c-5/5-0036/max77705-battery.0.auto/power_supply/battery u:object_r:sysfs_battery:s0
+genfscon sysfs /devices/platform/14360000.i2c/i2c-5/5-0036/max77705-battery.1.auto/power_supply/battery u:object_r:sysfs_battery:s0
+genfscon sysfs /devices/platform/14360000.i2c/i2c-5/5-0069/power_supply/max77705-charger u:object_r:sysfs_battery:s0
+genfscon sysfs /devices/platform/14360000.i2c/i2c-5/5-0069/power_supply/max77705-charger/charge_behaviour u:object_r:sysfs_battery_writable:s0
 genfscon sysfs /devices/virtual/sec/gps/GPS_PWR_EN/value u:object_r:sysfs_gps_writable:s0
 genfscon sysfs /devices/system/chip-id/revision u:object_r:sysfs_chipid:s0
 genfscon sysfs /devices/system/sec_os_ctrl u:object_r:sysfs_sec_os_ctrl:s0
@@ -58,4 +61,21 @@ genfscon sysfs /kernel/gpu/gpu_max_clock u:object_r:sysfs_gpu_writable:s0
 genfscon sysfs /firmware/devicetree/base/model_info-system_rev u:object_r:sysfs_modelinfo:s0
 
 # Home button pressure level
-genfscon sysfs /devices/platform/104b0000.i2c/i2c-3/3-0048/home_button_pressure u:object_r:sysfs_home_button:s0
+genfscon sysfs /devices/platform/104b0000.i2c/i2c-4/4-0048/home_button_pressure u:object_r:sysfs_home_button:s0
+
+# Mainline kernel: display
+genfscon sysfs /devices/platform/16030000.decon/backlight/panel u:object_r:sysfs_backlight_writable:s0
+genfscon sysfs /devices/platform/16030000.decon/mdnie/mdnie u:object_r:sysfs_lcd_writable:s0
+genfscon sysfs /devices/platform/16030000.decon/uevent u:object_r:sysfs_gpu:s0
+
+# Mainline kernel: touchscreen
+genfscon sysfs /bus/i2c/drivers/sec_ts u:object_r:sysfs_sec_touchscreen:s0
+genfscon sysfs /devices/platform/104b0000.i2c/i2c-4/4-0048/double_tap_to_wake u:object_r:sysfs_touchscreen_writable:s0
+genfscon sysfs /devices/platform/104b0000.i2c/i2c-4/4-0048/glove_mode u:object_r:sysfs_touchscreen_writable:s0
+
+# Mainline kernel: headphone jack, notification light, thermistors, clock, USB
+genfscon sysfs /devices/platform/10470000.spi/spi_master/spi1/spi1.0/madera-extcon/extcon u:object_r:sysfs_extcon:s0
+genfscon sysfs /devices/platform/14360000.i2c/i2c-5/5-0066/max77705-rgb/leds u:object_r:sysfs_led_writable:s0
+genfscon sysfs /devices/platform/14360000.i2c/i2c-5/5-0066/max77705-usbc/power_supply/max77705-usbc u:object_r:sysfs_battery:s0
+genfscon sysfs /devices/platform/rtc/rtc/rtc0/hctosys u:object_r:sysfs_rtc:s0
+genfscon sysfs /devices/platform/thermistor-ap/iio:device27 u:object_r:sysfs_iio:s0

@@ -9,3 +9,6 @@ binder_call(lhd, servicemanager)
 
 # /sys/bbd/lk_enable and /sys/bbd/lk_timeout
 allow lhd sysfs_bbd_writable:file rw_file_perms;
+
+# They look for their old directory below /data/data and then use /data/vendor/gps
+dontaudit lhd system_data_file:dir search;
