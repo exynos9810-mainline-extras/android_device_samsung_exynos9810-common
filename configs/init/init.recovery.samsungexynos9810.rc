@@ -13,3 +13,5 @@ on fs
 
 on init
     setprop sys.usb.configfs 1
+    # Accept adb without a prompt, like "Enable ADB" in the recovery menu
+    setprop ro.adb.secure.recovery 0
