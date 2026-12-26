@@ -7,6 +7,9 @@ genfscon proc /sys/vm/swappiness u:object_r:proc_swappiness:s0
 genfscon sysfs /bbd/lk_enable u:object_r:sysfs_bbd_writable:s0
 genfscon sysfs /bbd/lk_timeout u:object_r:sysfs_bbd_writable:s0
 
+# Camera
+genfscon sysfs /devices/platform/162f0000.fimc_is/iris_blocked u:object_r:sysfs_camera:s0
+
 # Devices
 genfscon sysfs /devices/platform/11120000.ufs/host0/target0:0:0/0:0:0:0/block/sda u:object_r:sysfs_devices_block:s0
 genfscon sysfs /devices/platform/10000.mif_pdata/sim/ds_detect u:object_r:sysfs_sim_writable:s0
