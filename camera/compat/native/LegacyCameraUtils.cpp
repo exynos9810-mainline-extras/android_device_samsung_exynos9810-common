@@ -37,3 +37,8 @@ int32_t legacyRotationTransform(const android::CameraMetadata& metadata, int32_t
     // behavior with MIRROR_MODE_AUTO (0) and inverseDisplay enabled.
     return currentRotationTransform(metadata, 0, true, transform);
 }
+
+// android::Rect::EMPTY_RECT. Android 17 QPR2 made it an inline constant, libui no longer exports it.
+extern "C" __attribute__((visibility("default"))) const int32_t legacyEmptyRect[4]
+        asm("_ZN7android4Rect10EMPTY_RECTE");
+const int32_t legacyEmptyRect[4] = {0, 0, 0, 0};
