@@ -285,7 +285,7 @@ int command(effect_handle_t self, uint32_t code, uint32_t size, void* data,
         case EFFECT_CMD_SET_AUDIO_MODE: {
             if (data == nullptr || size != sizeof(uint32_t)) return -EINVAL;
             const uint32_t mode = readValue<uint32_t>(data);
-            if (mode >= AUDIO_MODE_CNT) return -EINVAL;
+            if (mode > AUDIO_MODE_ASSISTANT_CONVERSATION) return -EINVAL;
             if (mode == effect->audioMode) return 0;
             effect->audioMode = mode;
             if (mode != AUDIO_MODE_NORMAL) effect->filters.clear();
