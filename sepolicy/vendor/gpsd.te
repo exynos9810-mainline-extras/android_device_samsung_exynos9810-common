@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 allow gpsd hal_system_suspend_service:service_manager find;
-allow gpsd system_data_file:dir search;
+# Looks for its old directory below /data/data and then uses /data/vendor/gps
+dontaudit gpsd system_data_file:dir search;
 
 binder_call(gpsd, servicemanager)

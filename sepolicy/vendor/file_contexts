@@ -53,6 +53,8 @@
 /sys/devices/platform/sensorhub(/.*)/poll_delay u:object_r:sysfs_sensors_writable:s0
 /sys/devices/platform/13ac0000.spi(/.*)/buffer/enable u:object_r:sysfs_sensors_writable:s0
 /sys/devices/platform/13ac0000.spi(/.*)/buffer/length u:object_r:sysfs_sensors_writable:s0
+/sys/devices/platform/sensorhub(/.*)/buffer[0-9]*/enable u:object_r:sysfs_sensors_writable:s0
+/sys/devices/platform/sensorhub(/.*)/buffer[0-9]*/length u:object_r:sysfs_sensors_writable:s0
 /sys/devices/virtual/input(/.*)/enable u:object_r:sysfs_sensors_writable:s0
 
 ### Vendor
@@ -61,6 +63,7 @@
 
 # Wakeup devices
 /sys/devices/platform/(.*)/wakeup[0-9]*(/.*)? u:object_r:sysfs_wakeup:s0
+/sys/devices/platform/13ac0000.spi(/.*)/wakeup/wakeup[0-9]*(/.*)? u:object_r:sysfs_wakeup:s0
 
 # Iris
 /(vendor|system/vendor)/bin/hw/vendor\.lineage\.biometrics\.iris-service\.exynos9810 u:object_r:hal_lineage_iris_default_exec:s0

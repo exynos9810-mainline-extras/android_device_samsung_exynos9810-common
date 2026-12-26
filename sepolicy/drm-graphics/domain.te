@@ -1,0 +1,6 @@
+# Mesa and minigbm run inside every process that draws. They look up options
+# in properties; those without a value fall back to the default context.
+get_prop({ coredomain appdomain mediaswcodec }, vendor_mesa_prop)
+get_prop({ domain -coredomain -appdomain }, vendor_mesa_prop)
+dontaudit { appdomain bootanim mediaswcodec surfaceflinger system_server } vendor_default_prop:file r_file_perms;
+set_prop(vendor_init, vendor_mesa_prop)

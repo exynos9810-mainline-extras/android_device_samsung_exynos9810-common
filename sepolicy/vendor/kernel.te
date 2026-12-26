@@ -13,4 +13,12 @@ allow kernel efs_file:file rw_file_perms;
 
 r_dir_file(kernel, app_efs_file);
 
-allow kernel app_efs_file:file rw_file_perms;
+# The sensor hub driver saves the gyroscope calibration
+allow kernel app_efs_file:dir rw_dir_perms;
+allow kernel app_efs_file:file create_file_perms;
+
+# devtmpfs is not the /dev that Android mounts
+dontaudit kernel device:blk_file { create setattr getattr unlink };
+
+# Firmware for Wi-Fi, GPS and the audio DSP
+allow kernel vendor_firmware_file:system firmware_load;
