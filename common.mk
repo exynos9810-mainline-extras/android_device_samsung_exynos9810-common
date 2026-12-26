@@ -99,13 +99,11 @@ PRODUCT_PACKAGES += \
     libGLESv2_angle \
     vulkan.pastel
 
-include $(COMMON_PATH)/mesa/config.mk
-ifeq ($(EXYNOS9810_MESA_READY),true)
-PRODUCT_PACKAGES += $(EXYNOS9810_MESA_LIBRARIES)
-PRODUCT_VENDOR_PROPERTIES += ro.hardware.egl=mesa
-else
-PRODUCT_VENDOR_PROPERTIES += ro.hardware.egl=angle
+# Mesa with the panfrost driver. Without it everything would be drawn on the CPU.
+ifeq ($(wildcard vendor/mesa/exynos9810/mesa.mk),)
+$(error vendor/mesa/exynos9810 is missing: get android_vendor_mesa_exynos9810)
 endif
+$(call inherit-product, vendor/mesa/exynos9810/mesa.mk)
 
 PRODUCT_VENDOR_PROPERTIES += \
     ro.hardware.gralloc=minigbm \
