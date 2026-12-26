@@ -24,9 +24,13 @@ allow hal_lineage_iris_default vendor_data_file:dir search;
 
 # The camera HAL runs in this process: graphics buffers, its properties and the battery state
 hal_client_domain(hal_lineage_iris_default, hal_graphics_allocator)
+allow hal_lineage_iris_default ion_device:chr_file rw_file_perms;
 get_prop(hal_lineage_iris_default, exported_camera_prop)
+get_prop(hal_lineage_iris_default, telephony_config_prop)
 set_prop(hal_lineage_iris_default, vendor_camera_prop)
 dontaudit hal_lineage_iris_default default_prop:file read;
+# The buffer mapper looks for a GPU node, which only the allocator needs
+dontaudit hal_lineage_iris_default gpu_device:dir search;
 r_dir_file(hal_lineage_iris_default, sysfs_battery)
 
 # Moves the secure world to a big core while it captures
