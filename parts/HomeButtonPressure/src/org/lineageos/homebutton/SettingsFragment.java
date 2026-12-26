@@ -30,6 +30,8 @@ public class SettingsFragment extends SettingsBasePreferenceFragment {
 
         int current = PressureLevel.read();
         if (current == 0) {
+            // The slider starts at 0 and cannot be drawn with a value below its minimum
+            slider.setValue(slider.getMin());
             slider.setSummary(R.string.pressure_unavailable);
             slider.setEnabled(false);
             return;
