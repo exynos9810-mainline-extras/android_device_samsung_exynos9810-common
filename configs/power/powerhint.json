@@ -2,7 +2,9 @@
     "Nodes": [
         {
             "Name": "GPUMaxFreq",
-            "Paths": ["/sys/class/devfreq/17500000.gpu/max_freq"],
+            "Paths": [
+                "/sys/class/devfreq/17500000.gpu/max_freq"
+            ],
             "Values": [
                 "572000000",
                 "546000000",
@@ -13,7 +15,9 @@
         },
         {
             "Name": "GPUMinFreq",
-            "Paths": ["/sys/class/devfreq/17500000.gpu/min_freq"],
+            "Paths": [
+                "/sys/class/devfreq/17500000.gpu/min_freq"
+            ],
             "Values": [
                 "455000000",
                 "338000000",
@@ -24,7 +28,9 @@
         },
         {
             "Name": "PMQoSCpuDmaLatency",
-            "Paths": ["/dev/cpu_dma_latency"],
+            "Paths": [
+                "/dev/cpu_dma_latency"
+            ],
             "Values": [
                 "44",
                 "100"
@@ -33,7 +39,9 @@
         },
         {
             "Name": "CPULittleClusterMinFreq",
-            "Paths": ["/sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq"],
+            "Paths": [
+                "/sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq"
+            ],
             "Values": [
                 "1950000",
                 "0"
@@ -43,13 +51,40 @@
         },
         {
             "Name": "DoubleTapToWakeEnable",
-            "Paths": ["/sys/bus/i2c/drivers/sec_ts/4-0048/double_tap_to_wake"],
+            "Paths": [
+                "/sys/bus/i2c/drivers/sec_ts/4-0048/double_tap_to_wake"
+            ],
             "Values": [
                 "0",
                 "1"
             ],
             "DefaultIndex": 0,
             "ResetOnInit": false
+        },
+        {
+            "Name": "TopAppUclampMin",
+            "Paths": [
+                "/dev/cpuctl/top-app/cpu.uclamp.min"
+            ],
+            "Values": [
+                "60",
+                "40",
+                "0"
+            ],
+            "DefaultIndex": 2,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "BigCoreParking",
+            "Paths": [
+                "/sys/module/exynos9810_boost/parameters/boost"
+            ],
+            "Values": [
+                "N",
+                "Y"
+            ],
+            "DefaultIndex": 1,
+            "ResetOnInit": true
         }
     ],
     "Actions": [
@@ -100,6 +135,68 @@
             "Node": "DoubleTapToWakeEnable",
             "Duration": 0,
             "Value": "1"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "TopAppUclampMin",
+            "Duration": 0,
+            "Value": "40"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "BigCoreParking",
+            "Duration": 0,
+            "Value": "N"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "GPUMinFreq",
+            "Duration": 0,
+            "Value": "455000000"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "TopAppUclampMin",
+            "Duration": 5000,
+            "Value": "60"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "BigCoreParking",
+            "Duration": 5000,
+            "Value": "N"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "GPUMinFreq",
+            "Duration": 5000,
+            "Value": "455000000"
+        }
+    ],
+    "AdpfConfig": [
+        {
+            "Name": "REFRESH_60FPS",
+            "PID_On": true,
+            "PID_Po": 2.0,
+            "PID_Pu": 1.0,
+            "PID_I": 0.0,
+            "PID_I_Init": 200,
+            "PID_I_High": 512,
+            "PID_I_Low": -120,
+            "PID_Do": 500.0,
+            "PID_Du": 0.0,
+            "SamplingWindow_P": 1,
+            "SamplingWindow_I": 0,
+            "SamplingWindow_D": 1,
+            "UclampMin_On": true,
+            "UclampMin_Init": 300,
+            "UclampMin_LoadUp": 500,
+            "UclampMin_LoadReset": 500,
+            "UclampMin_High": 680,
+            "UclampMin_Low": 100,
+            "ReportingRateLimitNs": 16666666,
+            "TargetTimeFactor": 0.8,
+            "StaleTimeFactor": 10.0
         }
     ]
 }

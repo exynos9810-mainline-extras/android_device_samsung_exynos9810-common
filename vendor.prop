@@ -53,6 +53,9 @@ ro.surface_flinger.supports_background_blur=0
 ro.opengles.version=196610
 ro.vendor.ddk.set.afbc=1
 
+# Performance hints for single threads that are about to miss a frame
+debug.hwui.use_hint_manager=true
+
 # Hwcomposer
 vendor.hwc.exynos.vsync_mode=0
 

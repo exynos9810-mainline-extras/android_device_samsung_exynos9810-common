@@ -7,3 +7,14 @@ allow hal_power_default fwk_stats_service:service_manager find;
 hal_client_domain(hal_power_default, hal_thermal);
 
 r_dir_file(hal_power_default, sysfs_gpu)
+allow hal_power_default sysfs_gpu:file rw_file_perms;
+
+# Boost the visible app, and keep all fast cores on while the screen is in use
+allow hal_power_default cgroup:dir search;
+allow hal_power_default cgroup:file rw_file_perms;
+allow hal_power_default sysfs_cpu_parking:file rw_file_perms;
+
+# Performance hints: raise single threads that are about to miss a frame
+typeattribute hal_power_default mlstrustedsubject;
+allow hal_power_default self:capability sys_nice;
+allow hal_power_default { appdomain surfaceflinger system_server hal_graphics_composer_default }:process { getsched setsched };
