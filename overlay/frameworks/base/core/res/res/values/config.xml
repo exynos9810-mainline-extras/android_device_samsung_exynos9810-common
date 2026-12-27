@@ -369,4 +369,9 @@
         <item>100:4:255</item>
     </string-array>
 
+    <!-- The launcher blurs behind an opening app, whatever
+         ro.surface_flinger.supports_background_blur says. The blur is drawn again in
+         every frame and halves the frame rate of the animation. -->
+    <bool name="config_enableAppLaunchBlur">false</bool>
+
 </resources>
