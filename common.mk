@@ -447,6 +447,9 @@ PRODUCT_PACKAGES += \
 $(call inherit-product, device/samsung/exynos9810-common/camera/stock-camera.mk)
 
 # UI of older Android versions
+# The classic SystemUI is made for the shade and lock screen before the scene container
+PRODUCT_RELEASE_CONFIG_MAPS += packages/apps/ClassicSystemUI/release/release_config_map.textproto
+
 PRODUCT_PACKAGES += \
     ClassicIconAperture \
     ClassicIconCalculator \
