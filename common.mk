@@ -371,7 +371,12 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/configs/power/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json \
-    system/core/libprocessgroup/profiles/task_profiles.json:$(TARGET_COPY_OUT_VENDOR)/etc/task_profiles.json
+    $(COMMON_PATH)/configs/power/task_profiles.json:$(TARGET_COPY_OUT_VENDOR)/etc/task_profiles.json
+
+# Precompile the parts of the UI that the default lists do not name
+PRODUCT_DEXPREOPT_SPEED_APPS += \
+    ClassicSystemUI \
+    Settings
 
 # Protobuf
 PRODUCT_PACKAGES += \
