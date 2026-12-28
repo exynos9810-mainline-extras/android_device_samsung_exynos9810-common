@@ -3,6 +3,7 @@
 allow hal_graphics_composer_default self:netlink_kobject_uevent_socket { create bind read setopt };
 
 hal_client_domain(hal_graphics_composer_default, hal_graphics_allocator);
+binder_use(hal_graphics_composer_default);
 vndbinder_use(hal_graphics_composer_default);
 
 allow hal_graphics_composer_default property_socket:sock_file write;
