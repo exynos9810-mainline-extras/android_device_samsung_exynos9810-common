@@ -29,4 +29,7 @@
     <!-- Threshold in micro watts above which a charger is rated as "fast"; 10.8W  -->
     <integer name="config_chargingFastThreshold">10800000</integer>
 
+    <!-- The panel has round corners. Two more windows would take two of the six layers that the
+         display can combine without the GPU. -->
+    <bool name="config_drawRoundedCorners">false</bool>
 </resources>
