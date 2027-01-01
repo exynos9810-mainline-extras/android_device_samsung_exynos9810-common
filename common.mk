@@ -477,9 +477,8 @@ PRODUCT_PACKAGES += \
 # Stock Samsung Camera
 $(call inherit-product, device/samsung/exynos9810-common/camera/stock-camera.mk)
 
-# UI of older Android versions
+# Fonts
 PRODUCT_PACKAGES += \
-    ClassicStatusBarOverlay \
     FontRobotoOverlay
 
 # Wi-Fi
