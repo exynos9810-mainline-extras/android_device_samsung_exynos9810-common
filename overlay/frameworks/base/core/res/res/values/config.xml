@@ -369,6 +369,11 @@
         <item>100:4:255</item>
     </string-array>
 
+    <!-- The GPU cannot keep up with blur (see ro.surface_flinger.supports_background_blur), so
+         keep the shade, the PIN entry, the app drawer and so on slightly see-through instead of
+         solid. Display settings have a slider for it. -->
+    <integer name="config_defaultSystemUiOpacity">90</integer>
+
     <!-- The launcher blurs behind an opening app, whatever
          ro.surface_flinger.supports_background_blur says. The blur is drawn again in
          every frame and halves the frame rate of the animation. -->
