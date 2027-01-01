@@ -373,10 +373,36 @@ PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/configs/power/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json \
     $(COMMON_PATH)/configs/power/task_profiles.json:$(TARGET_COPY_OUT_VENDOR)/etc/task_profiles.json
 
-# Precompile the parts of the UI that the default lists do not name
+# Precompile what the user opens and the default lists do not name. Without a profile
+# an app is interpreted at first, which makes it slow to open and to scroll.
 PRODUCT_DEXPREOPT_SPEED_APPS += \
-    ClassicSystemUI \
-    Settings
+    Aperture \
+    Camelot \
+    Contacts \
+    CredentialManager \
+    DeskClock \
+    Dialer \
+    DocumentsUI \
+    Etar \
+    ExactCalculator \
+    Glimpse \
+    Jelly \
+    LatinIME \
+    LineageParts \
+    messaging \
+    Recorder \
+    SamsungCameraExynos9810 \
+    Settings \
+    SettingsIntelligence \
+    Telecom \
+    TeleService \
+    ThemePicker \
+    Twelve \
+    Updater
+
+# Compile the parts of the framework that draw windows completely
+PRODUCT_DEX_PREOPT_BOOT_IMAGE_PROFILE_LOCATION += \
+    $(COMMON_PATH)/configs/boot-image-profile.txt
 
 # Protobuf
 PRODUCT_PACKAGES += \
